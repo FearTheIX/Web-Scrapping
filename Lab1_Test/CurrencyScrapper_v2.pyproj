@@ -3,13 +3,14 @@
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>3355a6a6-eab9-4a41-b941-13f0bf9a1694</ProjectGuid>
-    <ProjectHome>.</ProjectHome>
-    <StartupFile>Lab1_Test.py</StartupFile>
+    <ProjectHome>
+    </ProjectHome>
+    <StartupFile>currency_scrapper_v2.py</StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
     <OutputPath>.</OutputPath>
-    <Name>Lab1_Test</Name>
+    <Name>CurrencyScrapper_v2</Name>
     <RootNamespace>Lab1_Test</RootNamespace>
     <TestFramework>Pytest</TestFramework>
   </PropertyGroup>
@@ -22,7 +23,7 @@
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Lab1_Test.py" />
+    <Compile Include="currency_scrapper_v2.py" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
   <!-- Uncomment the CoreCompile target to enable the Build command in
