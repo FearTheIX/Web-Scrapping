@@ -9,18 +9,24 @@ def get_currency_rate(date):
     
     try:
         sleep(0.1)
-        response = requests.get(url)
+        response = requests.get(url, timeout=10)
         
         if response.status_code == 200:
             data = response.json()
             usd_rate = data['Valute']['USD']['Value']
+            print(f"Получен курс за {date_str}: {usd_rate}")
             return (date.strftime("%Y-%m-%d"), usd_rate)
-        return None
-    except:
+        else:
+            print(f"Нет данных за {date_str}")
+            return None
+    except Exception as e:
+        print(f"Ошибка при запросе {date_str}: {e}")
         return None
 
 def main():
-    start_date = datetime.date(2020, 1, 1)  # Start from 2020 for the test
+    print("Начало сбора данных...")
+    
+    start_date = datetime.date(1997, 1, 1)  # Теперь полный период
     end_date = datetime.date.today()
     current_date = start_date
     results = []
@@ -31,12 +37,14 @@ def main():
             results.append(result)
         current_date += datetime.timedelta(days=1)
     
-    with open('dataset.csv', 'w', newline='', encoding='utf-8') as file:
-        writer = csv.writer(file)
-        writer.writerow(['date', 'rate'])
-        writer.writerows(results)
-    
-    print("Данные сохранены в dataset.csv")
+    try:
+        with open('dataset.csv', 'w', newline='', encoding='utf-8') as file:
+            writer = csv.writer(file)
+            writer.writerow(['date', 'rate'])
+            writer.writerows(results)
+        print(f"Данные сохранены в dataset.csv. Всего записей: {len(results)}")
+    except Exception as e:
+        print(f"Ошибка при сохранении файла: {e}")
 
 if __name__ == "__main__":
     main()
