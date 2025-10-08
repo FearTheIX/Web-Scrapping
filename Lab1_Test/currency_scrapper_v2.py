@@ -62,7 +62,7 @@ class CurrencyScraper:
         print(f"Couldn't get data for' {date_str} after {self.max_retries} attempts")
         return None
     
-    def scrape_data(self, start_year=2020):
+    def scrape_data(self, start_year=1997):
         """The main method of data collection."""
         print("Data collection begins...")
         
@@ -87,7 +87,7 @@ class CurrencyScraper:
             else:
                 errors += 1
             
-            # Progress evety 100 days
+            # Progress every 100 days
             processed_days = (current_date - start_date).days + 1
             if processed_days % 100 == 0:
                 success_rate = (len(results) / processed_days) * 100
